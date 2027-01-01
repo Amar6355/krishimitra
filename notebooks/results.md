@@ -32,3 +32,21 @@
 - Test F1 matches validation F1, so the model is not overfitting.
 - Mistakes happen between diseases that look alike (similar streaks or brown spots).
 - PlantVillage photos are lab images; field-photo results (PlantDoc) still to be added.
+
+## Real-world test (PlantDoc, cropped field photos)
+| Dataset | Accuracy | Macro F1 |
+|---|---|---|
+| PlantVillage test (lab) | - | 0.9959 |
+| PlantDoc (field, 2,922 images, 28 classes) | 22.2% | 0.1667 |
+
+The model trained only on lab images fails on field photos (domain shift).
+
+## Fine-tuning on field photos
+Mixed PlantVillage train + PlantDoc train (5x oversampled), 3 epochs, lr 3e-4.
+
+| Model | PlantDoc test acc | PlantDoc macro F1 | PlantVillage val F1 |
+|---|---|---|---|
+| Lab-only (v1) | 30.6% | 0.31 | 0.9955 |
+| Lab + field (v2) | 65.9% | 0.66 | 0.9942 |
+
+Field-photo accuracy more than doubled with no loss on lab images.

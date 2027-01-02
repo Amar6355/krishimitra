@@ -1,0 +1,10 @@
+data/
+venv/
+*.pth
+*.pt
+*.onnx
+*.tflite
+__pycache__/
+.env
+.ipynb_checkpoints/
+mlruns/
